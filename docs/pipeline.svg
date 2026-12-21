@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Illustrative pipeline diagram: collect, train, recognise, log attendance">
+  <rect width="1200" height="420" fill="#0f172a"/>
+  <text x="600" y="52" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="bold" fill="#f8fafc">Face Detection &amp; Attendance System</text>
+  <text x="600" y="82" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#94a3b8">Illustrative architecture diagram — no real faces or attendance data shown</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <!-- arrows -->
+    <g stroke="#38bdf8" stroke-width="3" fill="#38bdf8">
+      <line x1="258" y1="225" x2="298" y2="225"/><polygon points="298,225 286,218 286,232"/>
+      <line x1="518" y1="225" x2="558" y2="225"/><polygon points="558,225 546,218 546,232"/>
+      <line x1="778" y1="225" x2="818" y2="225"/><polygon points="818,225 806,218 806,232"/>
+    </g>
+
+    <!-- 1 collect -->
+    <rect x="38" y="130" width="220" height="190" rx="14" fill="#1e293b" stroke="#334155"/>
+    <circle cx="148" cy="180" r="26" fill="none" stroke="#38bdf8" stroke-width="3"/>
+    <circle cx="139" cy="173" r="3.5" fill="#38bdf8"/><circle cx="157" cy="173" r="3.5" fill="#38bdf8"/>
+    <path d="M136 190 Q148 200 160 190" fill="none" stroke="#38bdf8" stroke-width="3"/>
+    <text x="148" y="238" text-anchor="middle" font-size="18" font-weight="bold" fill="#f8fafc">1 · Collect</text>
+    <text x="148" y="264" text-anchor="middle" font-size="13.5" fill="#cbd5e1">Haar cascade crops</text>
+    <text x="148" y="284" text-anchor="middle" font-size="13.5" fill="#cbd5e1">~100 frames / person</text>
+    <text x="148" y="304" text-anchor="middle" font-size="13.5" fill="#fbbf24">consent required</text>
+
+    <!-- 2 train -->
+    <rect x="298" y="130" width="220" height="190" rx="14" fill="#1e293b" stroke="#334155"/>
+    <g fill="#38bdf8">
+      <rect x="368" y="160" width="16" height="40" rx="3"/><rect x="392" y="150" width="16" height="50" rx="3"/>
+      <rect x="416" y="168" width="16" height="32" rx="3"/><rect x="440" y="142" width="16" height="58" rx="3"/>
+    </g>
+    <text x="408" y="238" text-anchor="middle" font-size="18" font-weight="bold" fill="#f8fafc">2 · Train CNN</text>
+    <text x="408" y="264" text-anchor="middle" font-size="13.5" fill="#cbd5e1">100×100 grayscale</text>
+    <text x="408" y="284" text-anchor="middle" font-size="13.5" fill="#cbd5e1">LeNet-style, Keras</text>
+    <text x="408" y="304" text-anchor="middle" font-size="13.5" fill="#cbd5e1">labels.json saved</text>
+
+    <!-- 3 recognise -->
+    <rect x="558" y="130" width="220" height="190" rx="14" fill="#1e293b" stroke="#334155"/>
+    <rect x="628" y="150" width="80" height="56" rx="8" fill="none" stroke="#38bdf8" stroke-width="3"/>
+    <circle cx="668" cy="178" r="15" fill="none" stroke="#38bdf8" stroke-width="3"/>
+    <text x="668" y="238" text-anchor="middle" font-size="18" font-weight="bold" fill="#f8fafc">3 · Recognise</text>
+    <text x="668" y="264" text-anchor="middle" font-size="13.5" fill="#cbd5e1">webcam / image / IP cam</text>
+    <text x="668" y="284" text-anchor="middle" font-size="13.5" fill="#cbd5e1">confidence threshold</text>
+    <text x="668" y="304" text-anchor="middle" font-size="13.5" fill="#cbd5e1">else “Unknown”</text>
+
+    <!-- 4 log -->
+    <rect x="818" y="130" width="344" height="190" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="990" y="172" text-anchor="middle" font-size="18" font-weight="bold" fill="#f8fafc">4 · Log attendance</text>
+    <g font-size="13.5" fill="#cbd5e1" font-family="Consolas, monospace">
+      <text x="848" y="208">name,date,entry,exit,hours</text>
+      <text x="848" y="234">alice,2026-12-21,09:00,17:02,8.03</text>
+      <text x="848" y="260">bob,  2026-12-21,09:04,16:48,7.73</text>
+    </g>
+    <text x="990" y="300" text-anchor="middle" font-size="13.5" fill="#fbbf24">attendance.csv stays local — never committed</text>
+  </g>
+  <text x="600" y="385" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#64748b">OpenCV Haar detection → Keras CNN classification → entry/exit CSV log</text>
+</svg>
