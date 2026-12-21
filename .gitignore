@@ -1,0 +1,32 @@
+# Secrets / environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Face data and derived artifacts -- sensitive, never commit
+data/
+images/
+dataset/
+models/
+*.h5
+*.keras
+*.p
+*.pkl
+*.pickle
+
+# Attendance logs -- personal data, never commit
+attendance.csv
+attendance*.csv
+logs/
+
+# Tooling / OS
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

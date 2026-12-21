@@ -1,0 +1,6 @@
+# Runtime dependencies for attendance_system.py
+# TensorFlow/Keras .keras model format is version-sensitive; if loading a
+# model saved elsewhere fails, retrain with `python attendance_system.py train`.
+tensorflow>=2.16,<2.20
+opencv-python>=4.8
+numpy>=1.26
